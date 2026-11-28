@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
 
-export default function ShareButton({ url, title }: { url: string; title: string }) {
+export default function ShareButton({
+  url,
+  title,
+}: {
+  url: string;
+  title: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {

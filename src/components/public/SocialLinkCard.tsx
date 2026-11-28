@@ -7,9 +7,16 @@ import InstagramIcon from "@/components/icons/InstagramIcon";
 import TwitterIcon from "@/components/icons/TwitterIcon";
 import { SocialField } from "@/lib/validation/companySchema";
 
-type PlatformIcon = ComponentType<{ size?: number | string; color?: string; className?: string }>;
+type PlatformIcon = ComponentType<{
+  size?: number | string;
+  color?: string;
+  className?: string;
+}>;
 
-const PLATFORM_META: Record<SocialField, { label: string; subtitle: string; Icon: PlatformIcon }> = {
+const PLATFORM_META: Record<
+  SocialField,
+  { label: string; subtitle: string; Icon: PlatformIcon }
+> = {
   whatsapp: { label: "WhatsApp", subtitle: "Chat with us", Icon: WhatsAppIcon },
   facebook: { label: "Facebook", subtitle: "Become a fan", Icon: FacebookIcon },
   instagram: { label: "Instagram", subtitle: "Follow us", Icon: InstagramIcon },
@@ -35,7 +42,10 @@ export default function SocialLinkCard({
       target="_blank"
       rel="noopener noreferrer"
       className="flex items-center gap-4 rounded-[var(--radius-card)] border p-4 transition-colors hover:bg-black/[0.02]"
-      style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
+      style={{
+        borderColor: "var(--color-border)",
+        background: "var(--color-surface)",
+      }}
     >
       <span
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
