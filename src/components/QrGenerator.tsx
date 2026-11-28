@@ -40,6 +40,27 @@ export default function QrGenerator() {
 
   const [error, setError] = useState<string | null>(null);
 
+  // Uploaded logo lives only in browser memory (object URL) — never saved anywhere.
+  const [customLogoUrl, setCustomLogoUrl] = useState<string | null>(null);
+  const logoSrc = customLogoUrl ?? "/logo.png";
+
+  useEffect(() => {
+    return () => {
+      if (customLogoUrl) URL.revokeObjectURL(customLogoUrl);
+    };
+  }, [customLogoUrl]);
+
+  const onLogoFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image file.");
+      return;
+    }
+    setCustomLogoUrl(URL.createObjectURL(file));
+  };
+
   const embedLogo = mode !== "plain";
 
   const targetUrl = useMemo(() => {
@@ -79,7 +100,7 @@ export default function QrGenerator() {
 
         // 2) Optional overlay logo + white background
         if (embedLogo) {
-          const logo = await loadImage("/logo.png");
+          const logo = await loadImage(logoSrc);
 
           const logoSize = Math.floor(size * logoRatio);
           const x = Math.floor(size / 2 - logoSize / 2);
@@ -100,7 +121,7 @@ export default function QrGenerator() {
     };
 
     run();
-  }, [targetUrl, size, logoRatio, margin, canGenerate, embedLogo]);
+  }, [targetUrl, size, logoRatio, margin, canGenerate, embedLogo, logoSrc]);
 
   const downloadPng = () => {
     const canvas = canvasRef.current;
@@ -235,6 +256,34 @@ export default function QrGenerator() {
           {embedLogo && (
             <div>
               <label className="text-sm font-medium text-gray-900">
+                Upload logo (optional)
+              </label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={onLogoFile}
+                className="mt-2 w-full text-sm text-gray-900 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:text-sm file:font-medium"
+              />
+              <div className="mt-1 flex items-center justify-between">
+                <p className="text-xs text-gray-500">
+                  Used only in your browser — never uploaded or saved.
+                </p>
+                {customLogoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setCustomLogoUrl(null)}
+                    className="text-xs font-medium text-gray-700 underline cursor-pointer"
+                  >
+                    Use default
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {embedLogo && (
+            <div>
+              <label className="text-sm font-medium text-gray-900">
                 Logo size
               </label>
               <input
@@ -283,7 +332,12 @@ export default function QrGenerator() {
 
           {embedLogo ? (
             <div className="flex items-center gap-2 rounded-xl border px-3 py-2">
-              <Image src="/logo.png" alt="Logo" width={22} height={22} />
+              {customLogoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={customLogoUrl} alt="Logo" width={22} height={22} />
+              ) : (
+                <Image src="/logo.png" alt="Logo" width={22} height={22} />
+              )}
               <span className="text-xs text-gray-600">Logo embedded</span>
             </div>
           ) : (
