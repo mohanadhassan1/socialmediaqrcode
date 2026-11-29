@@ -16,7 +16,7 @@ The project has two independent parts:
 - **QR Studio** (`src/components/QrGenerator.tsx`)
   - Redirect QR, Website QR, and No-Logo QR modes
   - Adjustable size (300–2000px), margin, and logo size ratio
-  - Client-side rendering to `<canvas>` via the `qrcode` package, with the app logo composited on top
+  - Client-side rendering to `<canvas>` via the `qrcode` package, with an optional user-uploaded logo composited on top
   - Download as PNG
 - **Admin dashboard** (`/admin`)
   - List, create, edit, and delete companies (Firestore-backed)
