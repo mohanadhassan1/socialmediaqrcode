@@ -5,7 +5,7 @@ import QRCode from "qrcode";
 
 type DotStyle = "square" | "rounded" | "dots" | "diamond" | "inset";
 type EyeStyle = "square" | "rounded" | "circle";
-type LogoMode = "none" | "default" | "custom";
+type LogoMode = "none" | "custom";
 type GradientDir = "none" | "horizontal" | "vertical" | "diagonal";
 
 const DOT_STYLES: { value: DotStyle; label: string }[] = [
@@ -316,12 +316,7 @@ export default function QrGenerator() {
     setLogoMode("custom");
   };
 
-  const logoSrc =
-    logoMode === "default"
-      ? "/logo.png"
-      : logoMode === "custom"
-        ? customLogoUrl
-        : null;
+  const logoSrc = logoMode === "custom" ? customLogoUrl : null;
 
   const targetUrl = url.trim();
   const canGenerate = useMemo(() => isValidHttpUrl(targetUrl), [targetUrl]);
@@ -409,7 +404,6 @@ export default function QrGenerator() {
               onChange={setLogoMode}
               options={[
                 { value: "none", label: "No logo" },
-                { value: "default", label: "Default" },
                 { value: "custom", label: "Upload" },
               ]}
             />
