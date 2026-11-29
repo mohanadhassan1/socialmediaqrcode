@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
+import { isValidHttpUrl } from "@/lib/qrcode";
 
 type DotStyle = "square" | "rounded" | "dots" | "diamond" | "inset";
 type EyeStyle = "square" | "rounded" | "circle";
-type LogoMode = "none" | "default" | "custom";
+type LogoMode = "none" | "custom";
 type GradientDir = "none" | "horizontal" | "vertical" | "diagonal";
 
 const DOT_STYLES: { value: DotStyle; label: string }[] = [
@@ -36,15 +37,6 @@ const PRESETS = [
   { name: "Forest", fg: "#16a34a", fg2: "#14532d", bg: "#F0FDF4", grad: "vertical" as GradientDir },
   { name: "Night", fg: "#a78bfa", fg2: "#38bdf8", bg: "#0f172a", grad: "horizontal" as GradientDir },
 ];
-
-function isValidHttpUrl(value: string) {
-  try {
-    const u = new URL(value);
-    return u.protocol === "http:" || u.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -316,12 +308,7 @@ export default function QrGenerator() {
     setLogoMode("custom");
   };
 
-  const logoSrc =
-    logoMode === "default"
-      ? "/logo.png"
-      : logoMode === "custom"
-        ? customLogoUrl
-        : null;
+  const logoSrc = logoMode === "custom" ? customLogoUrl : null;
 
   const targetUrl = url.trim();
   const canGenerate = useMemo(() => isValidHttpUrl(targetUrl), [targetUrl]);
@@ -409,7 +396,6 @@ export default function QrGenerator() {
               onChange={setLogoMode}
               options={[
                 { value: "none", label: "No logo" },
-                { value: "default", label: "Default" },
                 { value: "custom", label: "Upload" },
               ]}
             />

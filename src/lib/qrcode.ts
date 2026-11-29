@@ -2,6 +2,15 @@ import QRCode from "qrcode";
 
 const DEFAULT_LOGO_RATIO = 0.2;
 
+export function isValidHttpUrl(value: string): boolean {
+  try {
+    const u = new URL(value);
+    return u.protocol === "http:" || u.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export function buildCompanyUrl(slug: string): string {
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://yoursite.com").replace(/\/$/, "");
   return `${base}/${slug}`;
